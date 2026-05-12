@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Klik kalau tidak sinuk saja</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body{
+      margin:0;
+      overflow-x:hidden;
+      font-family:'Trebuchet MS', sans-serif;
+      background:linear-gradient(to bottom,#dff4ff,#ffffff,#ffe4f2);
+    }
+
+    .floating{
+      position:fixed;
+      animation:float 5s infinite ease-in-out;
+      opacity:0.7;
+      z-index:0;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-20px);}
+      100%{transform:translateY(0px);}
+    }
+
+    .hidden-stage{
+      display:none;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.8);
+      backdrop-filter:blur(10px);
+      border-radius:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .wiggle{
+      animation:wiggle 1s infinite;
+    }
+
+    @keyframes wiggle{
+      0%{transform:rotate(0deg);}
+      25%{transform:rotate(3deg);}
+      50%{transform:rotate(-3deg);}
+      100%{transform:rotate(0deg);}
+    }
+
+    .sparkle{
+      position:absolute;
+      cursor:pointer;
+      font-size:30px;
+      animation:sparkleMove 4s linear infinite;
+      user-select:none;
+    }
+
+    @keyframes sparkleMove{
+      from{transform:translateY(0);}
+      to{transform:translateY(-500px);}
+    }
+  </style>
+</head>
+
+<body class="text-slate-700">
+
+  <!-- MUSIC -->
+  <audio id="bgmusic" loop>
+    <source 
+      src="https://cdn.pixabay.com/download/audio/2023/06/27/audio_5f1f6c9f85.mp3?filename=dreamy-lofi-148314.mp3"
+      type="audio/mp3"
+    >
+  </audio>
+
+  <!-- FLOATING DECOR -->
+  <div class="floating text-4xl" style="top:10%;left:10%;">✨</div>
+  <div class="floating text-5xl" style="top:30%;left:80%;">🩺</div>
+  <div class="floating text-4xl" style="top:60%;left:20%;">🌷</div>
+  <div class="floating text-5xl" style="top:70%;left:70%;">☁️</div>
+
+  <!-- MAIN -->
+  <div class="min-h-screen flex items-center justify-center p-6 relative z-10">
+
+    <div class="card p-8 max-w-2xl w-full text-center">
+
+      <!-- MUSIC SCREEN -->
+      <div id="musicScreen">
+        <h1 class="text-5xl font-black text-pink-500 mb-4">
+          🎧 PLAY MUSIC 🎧
+        </h1>
+
+        <p class="mb-6 text-lg">
+          play music 🎧 (trust me its peak)
+        </p>
+
+        <button
+          onclick="startMusic()"
+          class="bg-pink-400 hover:scale-105 transition text-white px-8 py-4 rounded-full text-xl shadow-xl"
+        >
+          play music 🎵
+        </button>
+      </div>
+
+      <!-- INTRO -->
+      <div id="intro" class="hidden-stage">
+
+        <h1 class="text-5xl font-black text-sky-500 mb-4">
+          Congratulations Mbak Ayuk 🥶🔥
+        </h1>
+
+        <p class="text-xl mb-2">
+          otw jadi penghuni aseli Karawaci
+        </p>
+
+        <p class="italic text-slate-500 mb-8">
+          (kakak rantau wanita cihuy)
+        </p>
+
+        <button
+          onclick="showStage(1)"
+          class="bg-sky-400 text-white px-8 py-4 rounded-full text-xl hover:scale-105 transition shadow-xl"
+        >
+          START JOURNEY 🚆
+        </button>
+      </div>
+
+      <!-- STAGE 1 -->
+      <div id="stage1" class="hidden-stage">
+
+        <h2 class="text-4xl font-bold text-pink-500 mb-4">
+          new journey unlocked ✨
+        </h2>
+
+        <div class="text-7xl mb-6 animate-bounce">
+          🚆 ☁️ 🏙️
+        </div>
+
+        <p class="text-lg mb-8">
+          Temanggung ➜ Tangerang arc dimulaiii
+        </p>
+
+        <button
+          onclick="showStage(2)"
+          class="bg-pink-400 text-white px-6 py-3 rounded-full shadow-lg"
+        >
+          lanjut gaskeun ➜
+        </button>
+      </div>
+
+      <!-- STAGE 2 -->
+      <div id="stage2" class="hidden-stage text-left">
+
+        <h2 class="text-3xl font-bold text-center text-sky-500 mb-6">
+          💌 pesan
+        </h2>
+
+        <div class="space-y-4 text-lg leading-relaxed">
+          <p>sik asik ke tangerang</p>
+          <p>semoga Tangerang membawa banyak berkah dan bahagia 🤤</p>
+          <p>semoga dipenuhi dengan harapan dan mimpi indah</p>
+          <p>jaga kesehatan tetap semangat dan ceria 🤽🏻‍♀️</p>
+          <p>semoga Allah memudahkan setiap langkah aaamiiinnn</p>
+          <p>Penguasa Salatiga (aku) akan selalu mendukung 😝</p>
+          <p>semoga ini jadi awal dari banyak kesuksesan 😱</p>
+          <p>goreng kentang goreng nugget wareg 🍟</p>
+        </div>
+
+        <div class="text-center mt-8">
+          <button
+            onclick="showStage(3)"
+            class="bg-sky-400 text-white px-6 py-3 rounded-full shadow-lg"
+          >
+            buka surat spesial 💌
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 3 -->
+      <div id="stage3" class="hidden-stage">
+
+        <div
+          id="envelope"
+          onclick="openLetter()"
+          class="cursor-pointer text-8xl wiggle"
+        >
+          💌
+        </div>
+
+        <div id="letterText" class="hidden mt-6 text-left space-y-4 text-lg">
+
+          <p>
+            crazyy sekarang udah entering karawaci corporate commander era 🥶🔥
+          </p>
+
+          <p>
+            semoga nanti betahh, kerjaannya smooth,
+            circle-nya asiq, dan minim manusia aneh 😭☁️
+          </p>
+
+          <p>
+            pls jangan lupa makan, sleep cukup,
+            dan semoga tidak tiba-tiba jadi anak
+            “guys hectic bgt today” 😠☝️
+          </p>
+
+          <p>
+            pokoknya good luck buat chapter baru iniii 🌷✨
+          </p>
+
+          <p>
+            kami support walau beda server 😝🔥
+          </p>
+
+          <p>
+            semoga karawaci memberi banyak lucky-lucky,
+            jajan nikmat, dan ketenangan batin after scroll tiktok 🤤
+          </p>
+
+          <p class="italic text-slate-500">
+            (bahasa jaksel ikut ikut chatgpt 😭)
+          </p>
+
+          <div class="text-center pt-6">
+            <button
+              onclick="showStage(4)"
+              class="bg-pink-400 text-white px-6 py-3 rounded-full shadow-lg"
+            >
+              claim hadiah 🎁
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 4 -->
+      <div id="stage4" class="hidden-stage">
+
+        <div
+          id="gift"
+          onclick="openGift()"
+          class="text-8xl wiggle cursor-pointer"
+        >
+          🎁
+        </div>
+
+        <div id="giftText" class="hidden mt-6 text-left space-y-3 text-lg">
+
+          <p>+100 semangat kerja 🥶</p>
+          <p>+50 keberuntungan musafir asiq 🧚🏻‍♀️</p>
+          <p>+15 anti homesick potion 😭</p>
+          <p>unlimited jajan 🤤</p>
+          <p>golden ticket San Jung 산정 resto</p>
+          <p>kupon tos virtual dari penguasa salatiga 🥰</p>
+
+          <div class="text-center pt-6">
+            <button
+              onclick="startGame()"
+              class="bg-sky-400 text-white px-6 py-3 rounded-full shadow-lg"
+            >
+              main dulu bentar 🎮
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 5 -->
+      <div id="stage5" class="hidden-stage">
+
+        <h2 class="text-3xl font-bold text-pink-500 mb-4">
+          collect the lucky sparkles ✨
+        </h2>
+
+        <p class="mb-4">
+          tap 10 sparkle buat unlock virtual tos 🤝
+        </p>
+
+        <div
+          id="gameArea"
+          class="relative h-80 bg-white rounded-3xl overflow-hidden border border-pink-200"
+        ></div>
+
+        <p class="mt-4 text-xl">
+          score:
+          <span id="score">0</span>/10
+        </p>
+
+        <button
+          id="tosButton"
+          onclick="showStage(6)"
+          class="hidden mt-6 bg-pink-400 text-white px-6 py-3 rounded-full shadow-lg"
+        >
+          virtual tos dulu 🤝
+        </button>
+      </div>
+
+      <!-- STAGE 6 -->
+      <div id="stage6" class="hidden-stage">
+
+        <h1 class="text-5xl font-black text-pink-500 mb-6 animate-bounce">
+          GOOD LUCK MBAK AYUKKK 🌷✨
+        </h1>
+
+        <p class="text-xl mb-6">
+          semoga Karawaci treats u well 🥶🔥
+        </p>
+
+        <button
+          onclick="confettiEffect()"
+          class="bg-sky-400 text-white px-8 py-4 rounded-full text-xl shadow-xl hover:scale-105 transition"
+        >
+          VIRTUAL TOS 🤝
+        </button>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+
+          <div class="bg-pink-50 rounded-2xl p-4">
+            📸 upload memory here
+          </div>
+
+          <div class="bg-sky-50 rounded-2xl p-4">
+            💬 guestbook cihuy
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+
+    function startMusic(){
+      document.getElementById("bgmusic").play();
+
+      document.getElementById("musicScreen").style.display = "none";
+      document.getElementById("intro").style.display = "block";
+    }
+
+    function showStage(num){
+
+      document.querySelectorAll('[id^="stage"]').forEach(stage=>{
+        stage.style.display = "none";
+      });
+
+      document.getElementById("intro").style.display = "none";
+
+      document.getElementById("stage" + num).style.display = "block";
+    }
+
+    function openLetter(){
+
+      document.getElementById("letterText").style.display = "block";
+
+      document.getElementById("envelope")
+        .classList.remove("wiggle");
+    }
+
+    function openGift(){
+
+      document.getElementById("giftText").style.display = "block";
+
+      document.getElementById("gift")
+        .classList.remove("wiggle");
+    }
+
+    function startGame(){
+
+      showStage(5);
+
+      score = 0;
+
+      document.getElementById("score").innerText = score;
+
+      const area = document.getElementById("gameArea");
+
+      area.innerHTML = "";
+
+      document.getElementById("tosButton").style.display = "none";
+
+      const emojis = ["✨","🌷","🤍","☁️"];
+
+      for(let i = 0; i < 20; i++){
+
+        let sparkle = document.createElement("div");
+
+        sparkle.className = "sparkle";
+
+        sparkle.innerHTML =
+          emojis[Math.floor(Math.random() * emojis.length)];
+
+        sparkle.style.left = Math.random() * 90 + "%";
+        sparkle.style.top = Math.random() * 80 + "%";
+
+        sparkle.onclick = function(){
+
+          score++;
+
+          document.getElementById("score").innerText = score;
+
+          sparkle.remove();
+
+          if(score >= 10){
+            document.getElementById("tosButton")
+              .style.display = "inline-block";
+          }
+        };
+
+        area.appendChild(sparkle);
+      }
+    }
+
+    function confettiEffect(){
+
+      confetti({
+        particleCount: 150,
+        spread: 90,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+
+</body>
+</html>
